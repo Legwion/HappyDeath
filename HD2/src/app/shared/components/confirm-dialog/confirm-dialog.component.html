@@ -1,0 +1,12 @@
+@if (dialog.current(); as d) {
+    <div class="confirm-backdrop" (click)="onBackdrop($event)">
+        <div class="confirm-box" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+            <h2 id="confirm-title">{{ d.title }}</h2>
+            <p id="confirm-message">{{ d.message }}</p>
+            <div class="confirm-actions">
+                <button #cancelBtn type="button" class="confirm-btn cancel" (click)="dialog.close(false)">{{ d.cancelText || 'Cancel' }}</button>
+                <button type="button" class="confirm-btn ok" [class.danger]="d.danger" (click)="dialog.close(true)">{{ d.confirmText || 'Confirm' }}</button>
+            </div>
+        </div>
+    </div>
+}

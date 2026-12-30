@@ -1,0 +1,90 @@
+rules_version = '2';
+
+// HappyDeath — Firestore rules shared by the public web (HD2) and the
+// local admin panel (hd-admin-panel). Deploy from this folder:
+//   npx firebase deploy --only firestore:rules
+//
+// Admins: a user is an admin when the document admins/{uid} exists.
+// Those documents can only be created from the Firebase console
+// (Firestore > admins > add document with the user's UID as the ID).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    // A signed-in customer's checkout lowers the stock of what they bought
+    // (checkout.component.ts). Allow only that: stock / quantity / soldOut
+    // (plus the copied `id` field, which must match the document) may change,
+    // and the total quantity may only go down, never below 0.
+    function isStockDecrement(productId) {
+      let changed = request.resource.data.diff(resource.data).affectedKeys();
+      let newData = request.resource.data;
+      let oldData = resource.data;
+      return signedIn()
+        && changed.hasOnly(['stock', 'quantity', 'soldOut', 'id'])
+        && (!('id' in newData) || newData.id == productId)
+        && (!('quantity' in oldData) || !(oldData.quantity is number)
+            || (newData.quantity is number
+                && newData.quantity >= 0
+                && newData.quantity <= oldData.quantity));
+    }
+
+    // Catalogue: public to read, only admins can change it
+    // (except the checkout stock decrement above).
+    match /products/{productId} {
+      allow read: if true;
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || isStockDecrement(productId);
+    }
+
+    match /collections/{collectionId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Shop categories and subcategories.
+    match /categories/{categoryId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Product photos (WebP data URLs, one document per photo).
+    match /productImages/{imageId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /colors/{colorId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Orders: a customer creates and reads only their own; admins manage all.
+    match /orders/{orderId} {
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    // User profiles: each user owns their document; admins can see and manage all.
+    match /users/{userId} {
+      allow read, write: if (signedIn() && request.auth.uid == userId) || isAdmin();
+    }
+
+    // Admin list: a user may only check their own entry. Never writable from the app.
+    match /admins/{userId} {
+      allow read: if signedIn() && request.auth.uid == userId;
+      allow write: if false;
+    }
+
+    // Everything else is closed.
+  }
+}

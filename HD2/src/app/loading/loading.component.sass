@@ -1,0 +1,58 @@
+.loading-overlay
+  position: fixed
+  top: 0
+  left: 0
+  width: 100vw
+  height: 100vh
+  background: #000
+  display: flex
+  align-items: center
+  justify-content: center
+  z-index: 2000
+  opacity: 1
+  transition: opacity 2s
+
+.loading-overlay.fade-out
+  opacity: 0
+  pointer-events: none
+
+// Outer wrapper: position only
+.loading-logo-outer
+  width: 100vw
+  height: 100vh
+  display: flex
+  align-items: center
+  justify-content: center
+  transition: transform 2s cubic-bezier(0.77,0,0.175,1)
+  position: relative
+  padding-top: 0
+  transform: translateY(0)
+
+.loading-logo-outer.move-to-top
+  // 10px (navbar padding) + 22px (half logo height)
+  transform: translateY(calc(-50vh + 10px + 22px))
+  padding-top: 0
+
+// Inner wrapper: size only
+.loading-logo-inner
+  max-width: 50vw
+  max-height: 40vw
+  width: 100%
+  height: auto
+  display: flex
+  align-items: center
+  justify-content: center
+  transition: max-width 2s cubic-bezier(0.77,0,0.175,1), max-height 2s cubic-bezier(0.77,0,0.175,1)
+
+.loading-logo-outer.move-to-top .loading-logo-inner
+  max-width: 234.66px
+  max-height: 44px
+
+.loading-logo
+  width: 100%
+  height: auto
+  display: block
+
+// Hide navbar logo while loading is visible
+.loading-active .navbar-logo-link
+  visibility: hidden

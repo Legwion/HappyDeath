@@ -1,0 +1,82 @@
+@use '../../styles/variables' as *
+
+.custom-button
+  height: $button-height
+  border-radius: $border-radius
+  padding: 1em 1.5em
+  font-size: 1em
+  font-weight: 600
+  border: 2px solid transparent
+  background: transparent
+  cursor: pointer
+  transition: border-color 0.2s, color 0.2s, background 0.2s
+  outline: none
+  display: flex
+  align-items: center
+  justify-content: center
+  text-decoration: none !important
+
+  // Default style (white border and text)
+  background: none
+  border: 2px solid #fff
+  color: #fff
+  border-radius: 0
+  font: inherit
+  box-shadow: none
+  padding: 0.5rem 1.5rem
+  transition: border-color 0.2s
+  cursor: pointer
+  outline: none
+
+  // Variant-specific styles
+  &.primary
+    border-color: #fff
+    color: #fff
+    background: transparent
+
+  &.secondary
+    border-color: $secondary
+    color: $secondary
+    background: transparent
+
+  &.danger
+    border-color: $error
+    color: $error
+    background: transparent
+
+  &.success
+    border-color: $success
+    color: $success
+    background: transparent
+
+  &.warning
+    border-color: #ffc107
+    color: #ffc107
+    background: transparent
+
+  // Legacy color variants for backward compatibility
+  &.accept
+    border-color: $success
+    color: $success
+    background: transparent
+
+  &.edit
+    border-color: $primary
+    color: $primary
+    background: transparent
+
+  &.update
+    border-color: $secondary
+    color: $secondary
+    background: transparent
+
+  &:hover:not(:disabled)
+    background: rgba(255, 255, 255, 0.1)
+    transform: translateY(-1px)
+
+  &:disabled
+    opacity: 0.5
+    cursor: not-allowed
+    background: transparent
+    color: $gray-dark
+    border-color: $gray-dark

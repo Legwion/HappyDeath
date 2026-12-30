@@ -1,0 +1,223 @@
+.about-me-root
+  margin-top: 60px
+  width: 100%
+  background: #18181b
+
+.about-section
+  display: flex
+  align-items: stretch
+  min-height: 400px
+  width: 100%
+  position: relative
+  margin-bottom: 0
+  overflow: hidden
+  &.hero
+    min-height: 400px
+    background-size: cover
+    background-position: center
+    justify-content: center
+    .section-content
+      background: rgba(0,0,0,0.55)
+      color: #fff
+      padding: 48px 32px
+      border-radius: 0
+      max-width: 600px
+      margin: 0 auto
+      text-align: center
+  &.row
+    flex-direction: row
+    .section-image
+      width: 33.33%
+      min-width: 200px
+      background-size: cover
+      background-position: center
+      min-height: 400px
+    .section-content
+      flex: 1
+      background: #19191c
+      color: #fff
+      display: flex
+      flex-direction: column
+      justify-content: center
+      padding: 48px 40px
+      font-size: 1.15rem
+      line-height: 1.7
+      min-height: 400px
+  &.row.reverse
+    flex-direction: row-reverse
+    .section-image
+      width: 33.33%
+      min-width: 200px
+      background-size: cover
+      background-position: center
+      min-height: 400px
+    .section-content
+      flex: 1
+      background: #19191c
+      color: #fff
+      display: flex
+      flex-direction: column
+      justify-content: center
+      padding: 48px 40px
+      font-size: 1.15rem
+      line-height: 1.7
+      min-height: 400px
+  &.bg-overlay
+    background-size: cover
+    background-position: center
+    .section-content.overlay
+      background: rgba(0,0,0,0.62)
+      color: #fff
+      padding: 48px 32px
+      border-radius: 0
+      max-width: 700px
+      margin: 0 auto
+      text-align: center
+
+.section-content h1, .section-content h2
+  font-weight: 800
+  margin-bottom: 18px
+  letter-spacing: 1px
+  color: #fff
+
+.about-section.row .section-image
+  /* Right edge cut (adjacent to text), top to bottom, 33º */
+  clip-path: polygon(0 0, 100% 0, 85% 100%, 0 100%)
+
+.about-section.row.reverse .section-image
+  /* Left edge cut (adjacent to text), bottom to top, 33º */
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%)
+
+.about-section .section-content
+  text-align: justify
+  text-align-last: justify
+
+.about-section.row .section-content
+  padding-left: 56px
+  padding-right: 48px
+  /* Text follows the cut visually */
+  shape-outside: polygon(0 0, 100% 0, 100% 100%, 70% 100%)
+  float: right
+
+.about-section.row.reverse .section-content
+  padding-right: 56px
+  padding-left: 48px
+  /* Text follows the cut visually */
+  shape-outside: polygon(30% 0, 100% 0, 100% 100%, 0 100%)
+  float: left
+
+.about-section.block-row
+  display: block
+  position: relative
+  min-height: 400px
+  width: 100%
+  overflow: hidden
+
+.float-left-diagonal
+  float: left
+  width: 50%
+  height: 400px
+  shape-outside: polygon(0 0, 100% 0, 80% 100%, 0 100%)
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%)
+  margin-right: 30px
+  margin-bottom: 0
+  object-fit: cover
+  object-position: center
+
+.float-right-diagonal
+  float: right
+  width: 50%
+  height: 400px
+  shape-outside: polygon(20% 0, 100% 0, 100% 100%, 0 100%)
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%)
+  margin-left: 30px
+  margin-bottom: 0
+  object-fit: cover
+  object-position: center
+
+.about-section.block-row .section-content
+  padding: 0
+
+// For left-floated image, pad text on the right
+.float-left-diagonal + .section-content
+  padding-right: 10vw
+  padding-left: 0
+
+// For right-floated image, pad text on the left
+.float-right-diagonal + .section-content
+  padding-left: 10vw
+  padding-right: 0
+
+@media (max-width: 900px)
+  .about-section, .about-section.hero, .about-section.bg-overlay
+    flex-direction: column !important
+    min-height: 320px
+    .section-image
+      width: 100% !important
+      min-height: 180px !important
+    .section-content
+      padding: 32px 12px
+      min-height: 180px
+  .about-section.row .section-content,
+  .about-section.row.reverse .section-content
+    padding-left: 18px
+    padding-right: 18px
+    float: none
+    shape-outside: none
+  .float-left-diagonal,
+  .float-right-diagonal
+    float: none
+    width: 100%
+    height: 200px
+    shape-outside: none
+    clip-path: none
+    margin-right: 0
+    margin-left: 0
+
+@media (max-width: 600px)
+  .about-section, .about-section.hero, .about-section.bg-overlay
+    min-height: 220px
+    .section-content
+      padding: 18px 6px
+      font-size: 1rem
+      min-height: 120px
+    .section-image
+      min-height: 100px !important
+
+.about-section.row .section-image,
+.about-section.row.reverse .section-image
+  width: 50%
+  min-width: 200px
+  background-size: cover
+  background-position: center
+  min-height: 400px
+
+.about-section .section-content h1,
+.about-section .section-content h2,
+.about-section .section-content h3,
+.about-section .section-content h4,
+.about-section .section-content h5,
+.about-section .section-content h6
+  text-align: left !important
+  text-justify: initial !important
+  word-spacing: normal !important
+  letter-spacing: normal !important
+  white-space: normal !important
+
+h2
+  margin-top: 20px
+
+.about-section .section-content h2
+  text-align: left !important
+  text-justify: initial !important
+  color: #fff
+  margin-top: 40px !important
+  margin-bottom: 18px
+
+.about-section .section-content p
+  padding-bottom: 30px
+
+.about-section .section-content
+  font-size: 1.15rem !important
+  line-height: 1.7 !important
+  padding-top: 0 !important

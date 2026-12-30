@@ -1,0 +1,166 @@
+@use '../shared/styles/mixins' as mixins
+
+.seccion
+  padding: 40px 60px
+
+.mi-mundo
+  margin: 20px 0px
+
+.odd
+  text-align: right
+
+.even
+  text-align: left
+
+h1
+  font-size: 3em
+  margin-top: 40px
+  margin-bottom: 20px
+
+h2
+  font-size: 1.3em
+
+  margin-top: 20px
+  margin-bottom: 15px
+
+.center
+  display: flex
+  justify-content: center
+  align-items: center
+  flex-direction: column
+
+p
+  margin-bottom: 20px
+
+  .elem0
+    padding: 60px 0px
+
+.tag
+  min-height: 400px
+  background-image: url('../../assets/bg0.jpg')
+  background-size: cover
+  background-position: center
+  background-repeat: no-repeat
+
+.h2-col
+  margin: 20px 24px 15px 24px
+  padding: 24px 0px
+// IMGDATA
+.header
+  padding: 120px 0px
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/bg0.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: top
+
+.mi-mundo
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/texture3.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.coleccion1
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/c2025.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.coleccion2
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/c2024.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.coleccion3
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/c2023.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.coleccion4
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/c2022.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.escultura1
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.escultura2
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.escultura3
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.escultura4
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.tatuaje1
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/tatuaje1.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.tatuaje2
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/tatuaje2.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.tatuaje3
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/tatuaje3.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+.tatuaje4
+  background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.2)), url('../../assets/tatuaje4.jpg')
+  background-size: cover
+  background-repeat: no-repeat
+  background-position: center
+
+@include mixins.tablet
+  .seccion
+    padding: 24px 12px
+  .header
+    padding: 60px 0px
+  h1
+    font-size: 2.2rem
+    margin-top: 24px
+    margin-bottom: 12px
+  h2
+    font-size: 1.3rem
+    margin-top: 12px
+    margin-bottom: 8px
+  .h2-col
+    margin: 12px 8px 8px 8px
+    padding: 12px 0px
+  .center
+    padding: 0 8px
+
+@include mixins.mobile
+  .seccion
+    padding: 10px 2px
+  .header
+    padding: 32px 0px
+  h1
+    font-size: 1.3rem
+    margin-top: 12px
+    margin-bottom: 6px
+  h2
+    font-size: 1rem
+    margin-top: 6px
+    margin-bottom: 4px
+  .h2-col
+    margin: 6px 2px 4px 2px
+    padding: 6px 0px
+  .center
+    padding: 0 2px

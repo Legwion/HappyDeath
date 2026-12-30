@@ -1,0 +1,132 @@
+@use './variables' as variables
+
+// Card Styles
+@mixin card-style
+  background: variables.$secondary-bg
+  border: 1px solid variables.$border-color
+  border-radius: variables.$border-radius
+  padding: variables.$spacing-xl
+
+// Button Styles
+@mixin button-base
+  padding: variables.$spacing-md variables.$spacing-lg
+  border: none
+  border-radius: variables.$border-radius
+  font-size: variables.$font-size-base
+  font-weight: 700
+  text-transform: uppercase
+  letter-spacing: 0.5px
+  cursor: pointer
+  transition: all variables.$transition-base variables.$transition-bezier
+  position: relative
+  overflow: hidden
+
+@mixin button-primary
+  @include button-base
+  background: variables.$accent-color
+  color: variables.$text-primary
+
+  &:hover:not(:disabled)
+    background: variables.$accent-hover
+    transform: translateY(-3px) scale(1.05)
+    box-shadow: variables.$shadow-lg
+
+@mixin button-secondary
+  @include button-base
+  background: transparent
+  color: variables.$text-primary
+  border: 2px solid variables.$border-color
+
+  &:hover
+    border-color: variables.$accent-color
+    color: variables.$accent-color
+    transform: translateY(-2px)
+    box-shadow: variables.$shadow-md
+
+@mixin button-danger
+  @include button-base
+  background: variables.$danger-color
+  color: variables.$text-primary
+
+  &:hover
+    background: variables.$danger-hover
+    transform: translateY(-2px) scale(1.05)
+    box-shadow: variables.$shadow-lg
+
+// Form Styles
+@mixin form-input
+  width: 100%
+  padding: variables.$spacing-md
+  background: variables.$primary-bg
+  border: 2px solid variables.$border-color
+  border-radius: variables.$border-radius
+  color: variables.$text-primary
+  font-size: variables.$font-size-base
+  transition: all variables.$transition-base variables.$transition-bezier
+  box-sizing: border-box
+
+  &:focus
+    outline: none
+    border-color: variables.$accent-color
+    background: #000
+    transform: scale(1.02)
+    box-shadow: variables.$shadow-accent
+
+  &::placeholder
+    color: rgba(255, 255, 255, 0.5)
+
+// Typography
+@mixin heading-style
+  font-size: variables.$font-size-xl
+  font-weight: 700
+  text-transform: uppercase
+  letter-spacing: 0.5px
+  color: variables.$text-primary
+
+@mixin text-muted
+  color: variables.$text-muted
+  font-size: variables.$font-size-sm
+
+// Layout
+@mixin grid-responsive($columns: 1fr, $gap: variables.$spacing-lg)
+  display: grid
+  grid-template-columns: $columns
+  gap: $gap
+
+@mixin flex-center
+  display: flex
+  align-items: center
+  justify-content: center
+
+@mixin flex-between
+  display: flex
+  align-items: center
+  justify-content: space-between
+
+// Effects
+@mixin hover-effect
+  transition: all variables.$transition-base variables.$transition-bezier
+
+  &:hover
+    border-color: variables.$accent-color
+    transform: translateY(-2px)
+    box-shadow: variables.$shadow-md
+
+@mixin focus-effect
+  &:focus
+    outline: none
+    border-color: variables.$accent-color
+    box-shadow: variables.$shadow-accent
+
+// Responsive
+@mixin mobile
+  @media (max-width: variables.$breakpoint-md)
+    @content
+
+@mixin tablet
+  @media (min-width: variables.$breakpoint-md) and (max-width: variables.$breakpoint-xl)
+    @content
+
+@mixin desktop
+  @media (min-width: variables.$breakpoint-xl)
+    @content

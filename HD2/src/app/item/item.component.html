@@ -1,0 +1,117 @@
+<div class="product-page">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+        <div class="loading-spinner"></div>
+        <p>Loading product...</p>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="error && !loading" class="error-container">
+        <h2>Error</h2>
+        <p>{{ error }}</p>
+        <button (click)="goBack()" class="back-btn">Back to Shop</button>
+    </div>
+
+    <!-- Product Content -->
+    <div *ngIf="product && !loading" class="product-container">
+        <div class="product-content">
+            <!-- Product Image Section -->
+            <div class="product-image-section">
+                <div class="image-container">
+                    <button (click)="goBack()" class="back-btn floating">← Back to Shop</button>
+                    <img [src]="photos[photoIndex] || product.imgLink" [alt]="product.title" class="product-image">
+                    <div *ngIf="isSoldOut()" class="sold-out-overlay">
+                        <span class="sold-out-text">SOLD OUT</span>
+                    </div>
+                    <div *ngIf="isUnique(product)" class="unique-badge">
+                        <span>UNIQUE</span>
+                    </div>
+                </div>
+                <div *ngIf="photos.length > 1" class="photo-thumbs">
+                    <button *ngFor="let photo of photos; let i = index" type="button" [class.selected]="i === photoIndex" [attr.aria-label]="'Foto ' + (i + 1)" [attr.aria-pressed]="i === photoIndex" (click)="photoIndex = i">
+                        <img [src]="photo" alt="">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Info Section -->
+            <div class="product-info-section">
+                <div class="product-header">
+                    <h1 class="product-title">{{ product.title }}</h1>
+                    <div class="product-price">${{ product.price }}</div>
+                </div>
+
+                <!-- Collection Info -->
+                <div *ngIf="product.collection" class="collection-info">
+                    <span class="collection-label">Collection:</span>
+                    <span class="collection-name">{{ product.collection }}</span>
+                </div>
+
+                <!-- Description -->
+                <div *ngIf="product.description" class="product-description">
+                    <h3>Description</h3>
+                    <p [innerHTML]="product.description | linebreaks"></p>
+                </div>
+
+                <!-- Color Selection -->
+                <div *ngIf="uniqueColors.length" class="option-group">
+                    <label class="option-label">Color:</label>
+                    <div class="color-options">
+                        <button *ngFor="let color of uniqueColors" [class.selected]="selectedColor === color" (click)="onColorChange(color)" class="color-option" [style.background-color]="getColorValue(color)" [style.color]="color === 'Blanco' ? '#111' : '#fff'">
+                            {{ color }}
+                        </button>
+                    </div>
+                </div>
+                <!-- Size Selection: only when stock is counted by size -->
+                <div *ngIf="product?.stock && product.stock.length > 0 && (product.category === 'clothing' || product.category === 'sizes')" class="option-group">
+                    <label class="option-label">Size:</label>
+                    <div class="size-options">
+                        <button *ngFor="let size of allUniqueSizes" [class.selected]="selectedSize === size" (click)="isSizeAvailableForColor(size) ? onSizeChange(size) : null" class="size-option" [disabled]="!isSizeAvailableForColor(size)">
+                            {{ size }}
+                        </button>
+                    </div>
+                </div>
+                <!-- Quantity Selection: hide for pieces -->
+                <div class="option-group" *ngIf="product?.category !== 'pieces'">
+                    <label class="option-label">Quantity:</label>
+                    <div class="quantity-selector">
+                        <button (click)="decrementQuantity()" class="quantity-btn" [disabled]="quantity <= 1">-</button>
+                        <span class="quantity-display">{{ quantity }}</span>
+                        <button (click)="incrementQuantity()" class="quantity-btn" [disabled]="quantity >= availableStock">+</button>
+                        <span class="stock-info" *ngIf="availableStock > 0">(Stock: {{ availableStock }})</span>
+                        <span class="stock-info out" *ngIf="availableStock === 0">Out of stock</span>
+                    </div>
+                </div>
+                <!-- Add to Cart Button -->
+                <div class="action-section">
+                    <button (click)="addToCart()" [disabled]="availableStock === 0 || quantity > availableStock" class="add-to-cart-btn" [class.sold-out]="availableStock === 0">
+                        <span *ngIf="availableStock > 0">Add to Cart</span>
+                        <span *ngIf="availableStock === 0">Sold Out</span>
+                    </button>
+                </div>
+
+                <!-- Product Details -->
+                <div class="product-details">
+                    <div class="detail-item">
+                        <span class="detail-label">Category:</span>
+                        <span class="detail-value">{{ getCategoryDisplay(product) }}</span>
+                    </div>
+                    <div *ngIf="isUnique(product)" class="detail-item">
+                        <span class="detail-label">Type:</span>
+                        <span class="detail-value unique-text">Unique Piece</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Availability:</span>
+                        <span class="detail-value" [class.in-stock]="!isSoldOut()" [class.out-of-stock]="isSoldOut()">
+              {{ isSoldOut() ? 'Out of Stock' : 'In Stock' }}
+            </span>
+                    </div>
+                </div>
+                <!-- Show stock for pieces -->
+                <div *ngIf="product.category === 'pieces' && pieceStock !== null" class="piece-stock-info">
+                    <span>Stock: {{ pieceStock }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

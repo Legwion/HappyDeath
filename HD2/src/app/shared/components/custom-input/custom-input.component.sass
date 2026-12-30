@@ -1,0 +1,21 @@
+@use '../../styles/variables.sass' as *
+
+.custom-input
+  width: 100%
+  padding: 0.75rem
+  border: 1px solid $input-border
+  border-radius: $button-radius
+  background: $input-bg
+  color: $white
+  font-size: 1rem
+  transition: $transition
+  &:focus
+    outline: none
+    border-color: $input-focus
+    box-shadow: 0 0 0 2px rgba($primary, 0.2)
+  &::placeholder
+    color: rgba($white, 0.5)
+  &:disabled
+    background: $gray-medium
+    color: $gray-dark
+    cursor: not-allowed

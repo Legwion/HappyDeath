@@ -1,0 +1,98 @@
+// Color Variables
+$primary-bg: #111
+$secondary-bg: #222
+$tertiary-bg: #1a1a1a
+$border-color: #333
+$text-primary: #fff
+$text-secondary: #ccc
+$text-muted: #666
+$accent-color: rgb(231, 89, 177)
+$accent-hover: #b83a7f
+$danger-color: #dc3545
+$danger-hover: #c82333
+$success-color: #28a745
+
+// Typography
+$font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif
+$font-size-base: 1rem
+$font-size-sm: 0.9rem
+$font-size-lg: 1.1rem
+$font-size-xl: 1.5rem
+$font-size-2xl: 2.5rem
+
+// Spacing
+$spacing-xs: 0.25rem
+$spacing-sm: 0.5rem
+$spacing-md: 1rem
+$spacing-lg: 1.5rem
+$spacing-xl: 2rem
+$spacing-2xl: 3rem
+
+// Standardized Heights
+$input-height: 40px
+$button-height: 40px
+$selector-height: 40px
+
+// Border Radius
+$border-radius: 0
+
+// Transitions
+$transition-fast: 0.2s ease
+$transition-base: 0.3s ease
+$transition-slow: 0.5s ease
+$transition-bezier: cubic-bezier(0.4, 0, 0.2, 1)
+
+// Shadows
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1)
+$shadow-md: 0 4px 8px rgba(0, 0, 0, 0.2)
+$shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.3)
+$shadow-accent: 0 0 20px rgba(212, 68, 157, 0.2)
+
+// Breakpoints
+$breakpoint-sm: 576px
+$breakpoint-md: 768px
+$breakpoint-xl: 1200px
+
+// Color and style variables for custom UI components
+$primary: #d4449d
+$primary-dark: #b83a7f
+$secondary: #6c757d
+$success: #28a745
+$error: #dc3545
+$white: #fff
+$black: #000
+$gray-light: #f8f9fa
+$gray-medium: #dee2e6
+$gray-dark: #495057
+$input-bg: rgba(255,255,255,0.1)
+$input-border: rgba(255,255,255,0.2)
+$input-focus: $primary
+$button-radius: 0px
+$transition: all 0.2s ease
+$scrollbar-thumb: $primary
+$scrollbar-track: $gray-light
+
+// =============================================================================
+// REUSABLE MIXINS
+// =============================================================================
+
+// Scrollable container mixin
+@mixin scrollable-container($max-height: 70vh, $padding-right: 10px)
+  max-height: $max-height
+  overflow-y: auto
+  padding-right: $padding-right
+
+// Sticky header mixin
+@mixin sticky-header($background: transparent, $z-index: 10)
+  position: sticky
+  top: 0
+  z-index: $z-index
+  background: $background
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1)
+
+// Table container mixin
+@mixin table-container($border-color: #dee2e6, $background: transparent)
+  border: 1px solid $border-color
+  border-radius: 4px
+  background: $background
+  margin-bottom: 20px

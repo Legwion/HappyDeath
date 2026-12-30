@@ -1,0 +1,13 @@
+<div [class.loading-active]="loadingCmp?.visible">
+    <app-loading #loadingCmp></app-loading>
+</div>
+<div class="app-container" appCustomScrollbar>
+    <div class="nav-container">
+        <app-navbar></app-navbar>
+    </div>
+    <app-global-message></app-global-message>
+    <app-confirm-dialog></app-confirm-dialog>
+    <div class="router-container">
+        <router-outlet></router-outlet>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+<div class="collection-products-page">
+    <h1 class="collection-title">Colección: {{ collectionName }}</h1>
+    <div *ngIf="loading" class="loading-container">Cargando productos...</div>
+    <div *ngIf="!loading && products.length === 0" class="no-products">No hay productos en esta colección.</div>
+    <div *ngIf="!loading && products.length > 0" class="products-grid">
+        <div class="product-card" *ngFor="let product of products; let i = index" [ngClass]="getCardClass(i)" [class.desc-tile]="product.isDescriptionTile">
+            <ng-container *ngIf="!product.isDescriptionTile">
+                <div class="product-img-wrapper">
+                    <img [src]="product.imgLink" [alt]="product.title" />
+                </div>
+                <div class="product-info">
+                    <div>
+                        <h2 class="product-title" style="margin-bottom: 0;">{{ product.title }}</h2>
+                        <div class="product-colors" *ngIf="getProductColors(product).length" style="margin-left: 12px; margin-bottom: 12px;">
+                            <span *ngFor="let color of getProductColors(product)" class="color-swatch" [style.background]="colorToHex(color)"></span>
+                        </div>
+                    </div>
+                    <!-- <div class="product-desc">{{ getFirstLine(product.description) }}</div> -->
+                </div>
+            </ng-container>
+            <ng-container *ngIf="product.isDescriptionTile">
+                <div class="desc-tile-content">
+                    <p style="color: #fff; font-size: 1.3rem; text-align: justify; text-align-last: justify; margin: 0;" [innerHTML]="product.description"></p>
+                </div>
+            </ng-container>
+        </div>
+    </div>
+</div>

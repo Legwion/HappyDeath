@@ -1,0 +1,199 @@
+@use './app/shared/styles/variables' as *
+@use './app/shared/styles/mixins' as *
+@use './app/shared/styles/animations' as *
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;700&display=swap')
+
+@font-face
+  font-family: 'HappyDeathVik'
+  src: url('assets/fonts/HappyDeathVik.woff2') format('woff2')
+  font-weight: normal
+  font-style: normal
+  font-display: swap
+
+// Global styles
+html
+  box-sizing: border-box
+  overflow: hidden
+  margin: 0
+  padding: 0
+
+body
+  box-sizing: border-box
+  font-family: 'HappyDeathVik', Arial, sans-serif
+  background: $primary-bg
+  color: $text-primary
+  line-height: 1.4
+  overflow-x: hidden
+  font-size: 22px // Increased by an additional 8px
+  margin: 0
+  padding: 0
+
+*
+  box-sizing: border-box
+
+// Typography
+h1, h2, h3, h4, h5, h6,
+p, a, li, button, input, textarea, label, th, td, blockquote, pre, code, small, strong, em
+  font-family: 'HappyDeathVik', Arial, sans-serif
+  font-weight: 500
+  margin: 0
+  font-size: inherit
+  line-height: 1.4
+  padding-top: 4px
+  letter-spacing: 0.1em
+
+h2
+  font-size: 42px
+
+h3
+  font-size: 34px
+
+h4
+  font-size: 22px
+
+h6
+  font-size: 24px
+
+p, a
+  font-size: 22px
+  letter-spacing: 0.03em
+
+span
+  letter-spacing: 0.03em
+
+// Button styles
+.button
+  @include button-base
+  background-color: #ffffffa2
+  color: black
+  text-decoration: none
+  border-radius: 0
+
+  &:hover
+    background-color: #ffffffcf
+
+// Utility classes
+.container
+  max-width: 1200px
+  margin: 0 auto
+  padding: 0 $spacing-md
+
+.text-center
+  text-align: center
+
+.mb-1
+  margin-bottom: $spacing-sm
+
+.mb-2
+  margin-bottom: $spacing-md
+
+.mb-3
+  margin-bottom: $spacing-lg
+
+.mt-1
+  margin-top: $spacing-sm
+
+.mt-2
+  margin-top: $spacing-md
+
+.mt-3
+  margin-top: $spacing-lg
+
+// Form styles
+.form-group
+  margin-bottom: $spacing-md
+
+  label
+    display: block
+    color: $text-primary
+    font-weight: 600
+    margin-bottom: $spacing-sm
+    text-transform: uppercase
+    letter-spacing: 0.5px
+    font-size: $font-size-sm
+
+  input, select, textarea
+    @include form-input
+
+// Card styles
+.card
+  @include card-style
+  @include hover-effect
+
+// Animation classes
+.fade-in
+  animation: fadeIn $transition-slow ease-out
+
+.slide-in-up
+  animation: slideInFromBottom $transition-slow ease-out
+
+.slide-in-down
+  animation: slideInFromTop $transition-slow ease-out
+
+.slide-in-left
+  animation: slideInFromLeft $transition-slow ease-out
+
+.slide-in-right
+  animation: slideInFromRight $transition-slow ease-out
+
+.scale-in
+  animation: scaleIn $transition-slow ease-out
+
+// Responsive
+@include mobile
+  .container
+    padding: 0 $spacing-sm
+
+  .button
+    padding: 0.6rem 1.2rem
+    font-size: $font-size-sm
+
+  .card
+    padding: $spacing-md
+
+// Responsive breakpoints for PC, Tablet, and Phone
+@media (min-width: 1200px)
+  // Desktop (PC) styles here
+
+@media (min-width: 481px) and (max-width: 1199px)
+  // Tablet styles here
+
+@media (max-width: 480px)
+  // Phone styles here
+
+// Global custom scrollbar styles
+*::-webkit-scrollbar
+  width: 8px
+  background: transparent
+
+*::-webkit-scrollbar-thumb
+  background: #d4449d
+  border-radius: 4px
+  box-shadow: 0 0 12px 4px rgba(0,0,0,0.12), 0 0 0 1px #d4449d
+
+*::-webkit-scrollbar-track
+  background: transparent
+
+*
+  scrollbar-width: thin
+  scrollbar-color: #d4449d transparent
+
+html
+  overflow: hidden
+
+@media (max-width: 768px)
+  body
+    font-size: 16px
+  h1, h2, h3, h4, h5, h6,
+  p, a, span, li, button, input, textarea, label, th, td, blockquote, pre, code, small, strong, em
+    font-size: inherit
+  h2
+    font-size: 28px
+  h3
+    font-size: 22px
+  h4
+    font-size: 18px
+  h6
+    font-size: 16px
+  p, a
+    font-size: 16px

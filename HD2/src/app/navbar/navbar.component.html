@@ -1,0 +1,68 @@
+<div class="navbar" [class.scrolled]="scrolled">
+    <div class="navbar-left">
+        <a routerLink="/shop" class="desktop-links"><span>SHOP</span></a>
+    </div>
+    <div class="navbar-center">
+        <a routerLink="/home" class="navbar-logo-link">
+            <img src="assets/svg/HappyDeath.svg" alt="HOME" height="44" style="display: block; max-height: 44px; width: auto; color:#FFFFFF">
+        </a>
+    </div>
+    <div class="navbar-right">
+        <button class="icon-btn hamburger" aria-label="Menu" (click)="toggleMobileMenu()">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="10" x2="26" y2="10" />
+            <line x1="6" y1="16" x2="26" y2="16" />
+            <line x1="6" y1="22" x2="26" y2="22" />
+          </svg>
+        </button>
+        <div class="desktop-links">
+            <a routerLink="/about"><span>MI MUNDO</span></a>
+            <button class="icon-btn" aria-label="Cart" (click)="goToCart()">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"/>
+              <circle cx="20" cy="21" r="1"/>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+            </svg>
+          </button>
+            <button class="icon-btn user-initial" aria-label="User" (click)="onUserInitialClick()">
+            <ng-container *ngIf="user && userInitial !== '?'; else userIcon">
+              <span class="user-circle">{{ userInitial }}</span>
+            </ng-container>
+            <ng-template #userIcon>
+              <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M2 20c0-4 8-6 10-6s10 2 10 6"/>
+              </svg>
+            </ng-template>
+          </button>
+        </div>
+        <div *ngIf="showUserPopup" #userPopup class="user-popup">
+            <ng-container *ngIf="user; else loginForm">
+                <button class="user-popup-btn" (click)="goToUserConfig()">Configuración</button>
+                <button class="user-popup-btn" (click)="logout()">Cerrar sesión</button>
+            </ng-container>
+            <ng-template #loginForm>
+                <div class="login-popup-form">
+                    <input type="email" [(ngModel)]="loginEmail" placeholder="Email" class="login-popup-input" />
+                    <input type="password" [(ngModel)]="loginPassword" placeholder="Contraseña" class="login-popup-input" />
+                    <button class="user-popup-btn" (click)="login()" [disabled]="loginLoading">Iniciar sesión</button>
+                    <div *ngIf="loginError" class="login-popup-error">{{ loginError }}</div>
+                    <button class="user-popup-btn" (click)="goToSignUp()">Crear cuenta</button>
+                </div>
+            </ng-template>
+        </div>
+        <div class="mobile-menu" *ngIf="mobileMenuOpen">
+            <button class="icon-btn close-btn" aria-label="Close Menu" (click)="closeMobileMenu()" style="position: absolute; top: 8px; right: 8px;">
+            <span style="font-size: 2rem; font-weight: bold;">&times;</span>
+          </button>
+            <a routerLink="/shop" (click)="closeMobileMenu()"><span>SHOP</span></a>
+            <a routerLink="/about" (click)="closeMobileMenu()"><span>MI MUNDO</span></a>
+            <button class="icon-btn" aria-label="Cart" (click)="goToCart(); closeMobileMenu()">
+            <span style="font-size: 1.5rem; font-weight: 600;">CART</span>
+          </button>
+            <button class="icon-btn user-initial" aria-label="User" (click)="onUserInitialClick(); closeMobileMenu()">
+            <span style="font-size: 1.5rem; font-weight: 600;">USER</span>
+          </button>
+        </div>
+    </div>
+</div>

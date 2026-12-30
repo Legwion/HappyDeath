@@ -1,0 +1,269 @@
+@use '../shared/styles/mixins' as mixins
+
+.navbar
+  display: flex
+  flex-direction: row
+  justify-content: space-between
+  align-items: center
+  width: 100%
+  padding: 10px 30px
+  box-sizing: border-box
+  margin: 0 auto
+  flex: 0 0 auto
+  background-image: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.0))
+  background-color: transparent
+  border-bottom: 1px solid rgba(255,255,255,0)
+  transition: background-color 0.7s, border-bottom-color 0.7s
+
+.navbar.scrolled
+  background-image: none
+  background-color: #0000009a
+  border-bottom: 2px solid #d4449d
+  transition: background-color 0.7s, border-bottom-color 0.7s
+
+.navbar-left, .navbar-center, .navbar-right
+  display: flex
+  align-items: center
+
+.navbar-left
+  justify-content: flex-start
+  flex: 1
+
+.navbar-center
+  justify-content: center
+  flex: 1
+
+.navbar-right
+  justify-content: flex-end
+  flex: 1
+  gap: 18px
+
+a, .navbar a, span, .navbar span, .user-circle, .user-popup-btn
+  text-decoration: none
+  color: #ffffff
+  font-weight: bold
+  font-size: 1.5rem
+  line-height: 2.75rem
+  max-height: 44px
+  letter-spacing: 0.2em
+  transition: color 0.2s
+  &:hover
+    color: #d4449d
+  @include mixins.mobile
+    font-size: 1rem
+    line-height: 1.5rem
+    max-height: 32px
+  @include mixins.tablet
+    font-size: 1.2rem
+    line-height: 2rem
+    max-height: 38px
+  @include mixins.desktop
+    font-size: 1.5rem
+    line-height: 2.75rem
+    max-height: 44px
+
+.icon-btn
+  background: none
+  border: none
+  padding: 6px
+  margin-left: 10px
+  cursor: pointer
+  display: flex
+  align-items: center
+  color: #fff
+  transition: color 0.2s
+  border-radius: 0
+  &:hover
+    color: #d4449d
+    background: rgba(255,255,255,0.08)
+
+.user-circle, .user-popup-btn
+  background: none
+  border: none
+  border-radius: 0
+  width: auto
+  height: auto
+  color: #fff
+  font-weight: 700
+  font-size: 2rem
+  line-height: 2.75rem
+  max-height: 44px
+  letter-spacing: 0.2em
+  box-shadow: none
+  text-align: center
+  padding: 0
+  vertical-align: middle
+  display: inline
+  @include mixins.mobile
+    font-size: 1.2rem
+    line-height: 1.5rem
+    max-height: 32px
+  @include mixins.tablet
+    font-size: 1.5rem
+    line-height: 2rem
+    max-height: 38px
+  @include mixins.desktop
+    font-size: 2rem
+    line-height: 2.75rem
+    max-height: 44px
+
+.user-popup
+  position: absolute
+  top: 56px
+  right: 32px
+  background: #18181b
+  border: 1px solid #333
+  border-radius: 0
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.25)
+  padding: 12px 0
+  z-index: 1000
+  min-width: 160px
+  display: flex
+  flex-direction: column
+  align-items: stretch
+
+.user-popup-btn
+  background: none
+  border: none
+  color: #fff
+  font-size: 1rem
+  padding: 12px 24px
+  text-align: left
+  cursor: pointer
+  transition: background 0.2s, color 0.2s
+  border-bottom: 1px solid #222
+  &:last-child
+    border-bottom: none
+  &:hover
+    background: #222
+    color: #d4449d
+
+.login-popup-form
+  display: flex
+  flex-direction: column
+  gap: 10px
+  padding: 8px 16px
+
+.login-popup-input
+  background: #23232a
+  color: #fff
+  border: 1px solid #333
+  border-radius: 0
+  padding: 10px
+  font-size: 1rem
+  margin-bottom: 2px
+
+.login-popup-error
+  color: #f44336
+  font-size: 0.98rem
+  margin-bottom: 4px
+  text-align: left
+
+.navbar-logo-link
+  display: flex
+  align-items: center
+  justify-content: center
+  height: 44px
+  min-width: 242px // 44 * 5.5 = 242px for 1:5.5 aspect ratio
+  max-width: 100%
+  overflow: visible
+  padding: 0 8px
+  img
+    display: block
+    height: 44px
+    width: auto
+    max-width: 100%
+    min-width: 1px
+    min-height: 1px
+    opacity: 1 !important
+    visibility: visible !important
+  .visually-hidden
+    position: absolute
+    width: 1px
+    height: 1px
+    padding: 0
+    margin: -1px
+    overflow: hidden
+    clip: rect(0,0,0,0)
+    border: 0
+
+.animated-navbar-logo
+  position: fixed
+  z-index: 1001
+  pointer-events: none
+  will-change: left, top, width, height, transform, opacity
+  transition: box-shadow 0.3s cubic-bezier(0.77,0,0.175,1)
+
+.desktop-links
+  display: flex
+
+.hamburger
+  display: none !important
+
+.mobile-menu
+  display: none
+
+@media (max-width: 768px)
+  .desktop-links
+    display: none !important
+  .hamburger
+    display: flex !important
+  .mobile-menu
+    display: flex !important
+    flex-direction: column
+    position: absolute
+    top: 60px
+    right: 10px
+    background: #18181b
+    border: 1px solid #333
+    border-radius: 0
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.25)
+    padding: 16px 24px
+    z-index: 2000
+    min-width: 180px
+    gap: 18px
+  .mobile-menu
+    z-index: 3000
+    top: 0 !important
+    right: 0 !important
+    left: 0 !important
+    width: 100vw
+    min-width: unset
+    border-radius: 0
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.25)
+    background: #18181b
+    position: fixed
+    padding: 32px 16px 16px 16px
+    gap: 18px
+    flex-direction: column
+    align-items: flex-start
+
+.icon-btn[aria-label="Cart"]
+  height: 44px
+  min-height: 44px
+  display: flex
+  align-items: center
+  justify-content: center
+  transform: translateY(-4px)
+
+.navbar > *
+  max-height: 44px
+  height: 44px
+
+.navbar *
+  max-height: 44px
+
+.icon-btn, .user-circle, .user-popup-btn
+  height: 44px
+  min-height: 44px
+  max-height: 44px
+  display: flex
+  align-items: center
+  justify-content: center
+  padding: 0 8px
+
+.desktop-links > *
+  height: 44px
+  max-height: 44px
+  display: flex
+  align-items: center

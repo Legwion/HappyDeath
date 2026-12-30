@@ -1,0 +1,66 @@
+<div class="center header">
+
+    <div id="home-logo-anchor" style="margin-top:150px; width:50vw; display:block;">
+        <img src="assets/svg/HappyDeath.svg" alt="HAPPY DEATH" style="width:100%; height:auto; display:block; margin:0 auto;" />
+    </div>
+    <a routerLink="/shop" style="text-decoration: none;margin-top:75px; margin-bottom:75px;">
+        <app-custom-button color="default" style="padding:75px 0px; margin-top:75px; margin-bottom:75px;">TIENDA</app-custom-button>
+    </a>
+</div>
+<div class="seccion mi-mundo">
+    <div class="odd">
+
+        <h1>Mi mundo</h1>
+        <p>
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Enim error eos expedita nulla dolores porro esse minima, non asperiores architecto obcaecati ducimus laborum! Quibusdam ullam ad debitis ducimus architecto? Ipsum commodi nisi sapiente, beatae
+            similique eaque nemo placeat a autem ut odio perferendis fugit reprehenderit saepe recusandae porro iure voluptatem consectetur eum culpa vel, facilis optio tempora. Eos, amet! Placeat voluptatem sed accusamus eius blanditiis.
+        </p>
+    </div>
+    <div class="even">
+
+        <h1>Porque?</h1>
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Cum ratione minima quaerat non error, in nisi reprehenderit, animi voluptatibus rem reiciendis consequuntur sint cumque id delectus molestiae libero itaque alias dolores officiis blanditiis, similique
+            consequatur et! Fugiat iste ex autem corrupti, assumenda animi sit aut impedit consequatur incidunt ratione facilis iure facere repudiandae maiores illum, nesciunt quas dolore sunt aspernatur deserunt. Ratione beatae voluptas iure est quia
+            labore porro quis?
+        </p>
+    </div>
+    <div class="center elem0">
+
+        <a routerLink="/about" style="text-decoration: none;">
+            <app-custom-button color="default">Visita mi mundo</app-custom-button>
+        </a>
+    </div>
+
+</div>
+<div class="colecciones" *ngIf="collections.length">
+    <div class="center">
+        <h1>Colecciones</h1>
+    </div>
+    <div class="collections-list">
+        <a class="tag" [ngClass]="i % 2 === 0 ? 'even' : 'odd'" *ngFor="let collection of collections; let i = index" [routerLink]="['/collection', collection.name]" [ngStyle]="{ 'background-image': 'url(' + getRandomCollectionImage(collection) + ')', 'background-size': 'cover', 'background-position': 'center' }"
+            style="cursor: pointer; text-decoration: none; display: flex; align-items: center; gap: 12px; min-height: 300px;">
+            <h2 class="h2-col" style="margin: 0; background: rgba(0,0,0,0.6); padding: 8px 16px; border-radius: 0; color: #fff; ;">{{ collection.name }}</h2>
+        </a>
+    </div>
+</div>
+<!-- Removed modal logic, now navigates to collection page -->
+<div class="tatuaje">
+    <div class="center">
+        <h1>Tatuaje</h1>
+    </div>
+    <div class="tag tatuaje1 even">
+        <h2 class="h2-col">Este es un ejemplo de tatuaje artístico realizado en 2025.</h2>
+    </div>
+    <div class="tag tatuaje2 odd">
+        <h2 class="h2-col">Este es un ejemplo de tatuaje artístico realizado en 2024.</h2>
+    </div>
+    <div class="tag tatuaje3 even">
+        <h2 class="h2-col">Este es un ejemplo de tatuaje artístico realizado en 2023.</h2>
+    </div>
+    <div class="tag tatuaje4 odd">
+        <h2 class="h2-col">Este es un ejemplo de tatuaje artístico realizado en 2022.</h2>
+    </div>
+
+
+</div>

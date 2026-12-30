@@ -1,0 +1,27 @@
+<div *ngIf="product">
+    <div class="product-detail">
+        <img [src]="product.imgLink" [alt]="product.title" class="product-image">
+        <div class="product-info">
+            <h2>{{ product.title }}</h2>
+            <div class="product-meta">
+                <span *ngIf="isSoldOut(product)" class="sold-out-tag">Sold Out</span>
+                <span *ngIf="!isSoldOut(product)">Disponible</span>
+            </div>
+            <div class="product-price">${{ product.price }}</div>
+            <div class="product-description">{{ product.description }}</div>
+            <div *ngIf="product.collection">Colección: {{ product.collection }}</div>
+            <div *ngIf="product.category">Categoría: {{ product.category }}</div>
+            <div *ngIf="product.quantity !== undefined">Cantidad disponible: {{ product.quantity }}</div>
+            <div *ngIf="product.category === 'pieces' && product.quantity !== undefined">
+                Stock: {{ product.quantity }}
+            </div>
+            <div *ngIf="product.stock && product.stock.length > 0">
+                <div *ngFor="let cell of product.stock">
+                    <span *ngIf="cell.size">Talla: {{ cell.size }}</span>
+                    <span *ngIf="cell.color">Color: {{ cell.color }}</span>
+                    <span>Cantidad: {{ cell.quantity }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

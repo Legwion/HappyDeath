@@ -1,0 +1,163 @@
+<div class="checkout-page">
+    <div class="checkout-container">
+        <button (click)="goBack()" class="back-btn">← Back to Cart</button>
+
+        <div class="checkout-content">
+            <div class="checkout-header">
+                <h1>Checkout</h1>
+                <div class="checkout-summary">
+                    <span>{{ cartItems.length }} items</span>
+                </div>
+            </div>
+
+            <div *ngIf="error" class="error-message">
+                {{ error }}
+            </div>
+
+            <div *ngIf="successPopup" class="success-popup-overlay">
+                <div class="success-popup">
+                    <div class="success-message">{{ successMessage }}</div>
+                </div>
+            </div>
+
+            <div class="checkout-sections">
+                <!-- Order Summary -->
+                <div class="order-summary">
+                    <h2>Order Summary</h2>
+                    <div class="cart-items">
+                        <div *ngFor="let item of cartItems" class="cart-item">
+                            <div class="item-image">
+                                <img [src]="item.imgLink" [alt]="item.title">
+                            </div>
+                            <div class="item-details">
+                                <h3>{{ item.title }}</h3>
+                                <div class="item-options" *ngIf="item.selectedSize || item.selectedColor">
+                                    <span *ngIf="item.selectedSize" class="option">Size: {{ item.selectedSize }}</span>
+                                    <span *ngIf="item.selectedColor" class="option">Color: {{ item.selectedColor }}</span>
+                                </div>
+                                <div class="item-price">${{ item.price }} × {{ item.quantity }}</div>
+                            </div>
+                            <div class="item-total">
+                                ${{ (item.price * item.quantity).toFixed(2) }}
+                            </div>
+                            <app-custom-button type="button" color="default" class="remove-item-btn" (click)="removeCartItem(item)" title="Remove from cart">✕</app-custom-button>
+                        </div>
+                    </div>
+
+                    <div class="order-total">
+                        <div class="total-row">
+                            <span>Subtotal:</span>
+                            <span>${{ getSubtotal().toFixed(2) }}</span>
+                        </div>
+                        <div class="total-row">
+                            <span>Shipping ({{ shippingZone }}):</span>
+                            <span>
+                              <ng-container *ngIf="shippingCost > 0; else freeShipping">
+                                €{{ shippingCost.toFixed(2) }}
+                              </ng-container>
+                              <ng-template #freeShipping>Free</ng-template>
+                            </span>
+                        </div>
+                        <div class="total-row final">
+                            <span>Total:</span>
+                            <span>${{ getTotal().toFixed(2) }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Forms -->
+                <div class="checkout-forms">
+                    <!-- Shipping Information -->
+                    <div class="form-section">
+                        <h2>Shipping Information</h2>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" [(ngModel)]="shippingInfo.firstName" name="firstName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" [(ngModel)]="shippingInfo.lastName" name="lastName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" [(ngModel)]="shippingInfo.email" name="email" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone *</label>
+                                <input type="tel" id="phone" [(ngModel)]="shippingInfo.phone" name="phone" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="address">Address *</label>
+                                <input type="text" id="address" [(ngModel)]="shippingInfo.address" name="address" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" [(ngModel)]="shippingInfo.city" name="city" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="postalCode">Postal Code *</label>
+                                <input type="text" id="postalCode" [(ngModel)]="shippingInfo.postalCode" name="postalCode" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <input type="text" id="country" [(ngModel)]="shippingInfo.country" name="country" required placeholder="e.g. Spain, France, USA">
+                                <!-- For better UX, consider replacing with a dropdown in the future -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Information -->
+                    <div class="form-section">
+                        <h2>Payment Information</h2>
+
+                        <!-- Test Card Button -->
+                        <div class="test-card-section">
+                            <button type="button" (click)="useTestCard()" class="test-card-btn">
+                                Use Test Card (Always Works)
+                            </button>
+                            <p class="test-card-note">This will fill in valid test card details for development</p>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label for="cardholderName">Cardholder Name *</label>
+                                <input type="text" id="cardholderName" [(ngModel)]="paymentInfo.cardholderName" name="cardholderName" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="cardNumber">Card Number *</label>
+                                <input type="text" id="cardNumber" [(ngModel)]="paymentInfo.cardNumber" name="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="expiryDate">Expiry Date *</label>
+                                <input type="text" id="expiryDate" [(ngModel)]="paymentInfo.expiryDate" name="expiryDate" placeholder="MM/YY" maxlength="5" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cvv">CVV *</label>
+                                <input type="text" id="cvv" [(ngModel)]="paymentInfo.cvv" name="cvv" placeholder="123" maxlength="4" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Place Order Button -->
+                    <div class="checkout-actions">
+                        <button (click)="processOrder()" class="place-order-btn" [disabled]="loading">
+              <span *ngIf="!loading">Place Order - ${{ getTotal().toFixed(2) }}</span>
+              <span *ngIf="loading">Processing...</span>
+            </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

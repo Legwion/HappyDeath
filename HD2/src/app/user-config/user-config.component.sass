@@ -1,0 +1,120 @@
+.user-config-panel
+  max-width: 480px
+  margin: 40px auto
+  background: #18181b
+  border-radius: 0
+  box-shadow: 0 4px 24px 0 rgba(0,0,0,0.18)
+  padding: 32px 24px
+  color: #fff
+  display: flex
+  flex-direction: column
+  gap: 32px
+
+.user-info-section, .user-actions-section, .cards-section, .logout-section
+  margin-bottom: 24px
+
+.user-info-row
+  margin-bottom: 8px
+  font-size: 1.05rem
+
+.user-action-btn
+  background: #222
+  color: #fff
+  border: 1px solid #333
+  border-radius: 0
+  padding: 10px 18px
+  margin-right: 12px
+  margin-bottom: 8px
+  font-size: 1rem
+  cursor: not-allowed
+  opacity: 0.7
+
+.cards-list
+  list-style: none
+  padding: 0
+  margin: 0 0 12px 0
+  display: flex
+  flex-direction: column
+  gap: 8px
+
+.card-label
+  background: #23232a
+  border-radius: 0
+  padding: 10px 16px
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 12px
+  font-size: 1rem
+
+.card-edit-btn, .card-delete-btn
+  background: none
+  border: none
+  color: #d4449d
+  font-size: 0.95rem
+  cursor: pointer
+  margin-left: 8px
+  transition: color 0.2s
+  &:hover
+    color: #fff
+
+.add-card-btn
+  background: #d4449d
+  color: #fff
+  border: none
+  border-radius: 0
+  padding: 10px 18px
+  font-size: 1rem
+  cursor: pointer
+  margin-bottom: 12px
+  transition: background 0.2s
+  &:hover
+    background: #b12e7c
+
+.card-form
+  display: flex
+  flex-direction: column
+  gap: 10px
+  margin-bottom: 12px
+
+.card-form input
+  background: #222
+  color: #fff
+  border: 1px solid #333
+  border-radius: 0
+  padding: 10px
+  font-size: 1rem
+
+.card-form-actions
+  display: flex
+  gap: 10px
+
+.save-card-btn, .cancel-card-btn
+  background: #23232a
+  color: #fff
+  border: none
+  border-radius: 0
+  padding: 10px 18px
+  font-size: 1rem
+  cursor: pointer
+  transition: background 0.2s
+  &:hover
+    background: #333
+
+.no-cards
+  color: #aaa
+  font-size: 0.98rem
+  margin-bottom: 8px
+
+.logout-btn
+  background: #23232a
+  color: #fff
+  border: none
+  border-radius: 6px
+  padding: 12px 24px
+  font-size: 1.1rem
+  cursor: pointer
+  margin-top: 16px
+  transition: background 0.2s
+  &:hover
+    background: #d4449d

@@ -1,0 +1,88 @@
+<div class="shop-root">
+    <div class="shop-header">
+        <h1 style="margin-bottom: 0.5em;">Happy Death Vik</h1>
+    </div>
+    <nav class="category-nav" aria-label="Categorías">
+        <div class="category-links">
+            <ng-container *ngIf="visibleCategories.length">
+                <button type="button" class="category-link" [class.active]="!selectedCategory" [attr.aria-pressed]="!selectedCategory" (click)="selectCategory(null)">Todo</button>
+                <button type="button" class="category-link" *ngFor="let category of visibleCategories" [class.active]="selectedCategory?.id === category.id" [attr.aria-pressed]="selectedCategory?.id === category.id" (click)="selectCategory(category)">{{ category.name }}</button>
+            </ng-container>
+        </div>
+        <app-custom-button (buttonClick)="filterClick()" color="default" style="height: 40px; min-width: 100px;">Filtros</app-custom-button>
+    </nav>
+    <div class="category-links subcategories" *ngIf="selectedCategory && visibleSubcategories.length">
+        <button type="button" class="category-link" [class.active]="!selectedSubcategory" [attr.aria-pressed]="!selectedSubcategory" (click)="selectCategory(selectedCategory)">Todo</button>
+        <button type="button" class="category-link" *ngFor="let sub of visibleSubcategories" [class.active]="selectedSubcategory?.id === sub.id" [attr.aria-pressed]="selectedSubcategory?.id === sub.id" (click)="selectCategory(selectedCategory, sub)">{{ sub.name }}</button>
+    </div>
+    <div class="shop-filters" style="margin-bottom: 20px;" *ngIf="showFilters">
+        <div style="display: flex; justify-content: flex-end;">
+            <app-custom-button (click)="filterClick(false)" color="default" style="height: 32px; min-width: 32px; margin-bottom: 10px;" aria-label="Cerrar filtros">
+                ✕
+            </app-custom-button>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label for="sortBy">Ordenar por:</label>
+            <select id="sortBy" (change)="onSortChange($any($event.target).value)">
+              <option value="default">Por defecto</option>
+              <option value="priceAsc">Precio: Menor a mayor</option>
+              <option value="priceDesc">Precio: Mayor a menor</option>
+              <option value="titleAsc">Nombre: A-Z</option>
+              <option value="titleDesc">Nombre: Z-A</option>
+          </select>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Colores:</label>
+            <div *ngFor="let color of availableColors">
+                <input type="checkbox" [value]="color.name" [checked]="selectedColors.includes(color.name)" (change)="onColorChange(color.name, $any($event.target).checked)"> {{ color.name }}
+            </div>
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Tallas:</label>
+            <div *ngFor="let size of availableSizes">
+                <input type="checkbox" [value]="size" [checked]="selectedSizes.includes(size)" (change)="onSizeChange(size, $any($event.target).checked)"> {{ size }}
+            </div>
+        </div>
+        <div *ngIf="availableCollections.length">
+            <label>Colecciones:</label>
+            <div *ngFor="let collection of availableCollections">
+                <input type="checkbox" [value]="collection" [checked]="selectedCollections.includes(collection)" (change)="onCollectionChange(collection, $any($event.target).checked)"> {{ collection }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="isLoading" class="loading-container">
+        <div class="loading-spinner"></div>
+        <p>Filtrando productos...</p>
+    </div>
+
+    <ng-container *ngIf="!isLoading">
+        <p *ngIf="!sections.length" class="no-products">No hay productos que mostrar.</p>
+        <div *ngFor="let section of sections; trackBy: trackByTitle">
+            <div class="category-row">
+                <h2>{{ section.title }}</h2>
+            </div>
+            <div class="shop-container">
+                <div class="flex-row">
+                    <div *ngFor="let product of section.products" class="item clickable" (click)="navigateToProduct(product)">
+                        <div class="product-img-wrapper">
+                            <img [src]="product.imgLink" [alt]="product.title">
+                            <span *ngIf="isSoldOut(product)" class="sold-out-tag">Sold Out</span>
+                        </div>
+                        <div class="product-info-bar">
+                            <h4>{{ product.title }}</h4>
+                            <div class="price-row">
+                                <div class="price">${{ product.price }}</div>
+                                <div class="product-colors">
+                                    <div *ngFor="let color of getProductColors(product)" class="color-square" [style.background-color]="getColorHex(color)" [title]="color">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </ng-container>
+</div>

@@ -1,0 +1,70 @@
+@use '../../styles/variables.sass' as *
+
+.custom-selector
+  width: 100%
+  min-width: 120px
+  height: $selector-height
+  padding: 0 12px
+  border: 2px solid $gray-dark
+  border-radius: 0
+  background: none !important
+  color: $white
+  font-size: 1rem
+  transition: $transition
+  display: flex
+  align-items: center
+  position: relative
+  cursor: pointer
+  appearance: none
+  box-shadow: none
+  &:focus, &.open
+    outline: none
+    box-shadow: none
+    background: none !important
+  &:active
+    background: none !important
+  &:hover
+    background: none !important
+  &:disabled
+    background: none !important
+    color: $gray-dark
+    cursor: not-allowed
+
+.custom-selector-value
+  flex: 1
+  color: $white
+  background: none !important
+  user-select: none
+
+.custom-selector-arrow
+  margin-left: 8px
+  color: $gray-dark
+  font-size: 1.1em
+  pointer-events: none
+
+.custom-selector-dropdown
+  position: absolute
+  top: 100%
+  left: 0
+  width: 100%
+  z-index: 10
+  background: $gray-dark !important
+  border: 2px solid $gray-dark
+  border-radius: 0
+  margin-top: 2px
+  box-shadow: none
+  color: $white
+  display: flex
+  flex-direction: column
+
+.custom-selector-option
+  padding: 8px 12px
+  color: $white
+  background: none !important
+  cursor: pointer
+  border: none
+  border-radius: 0
+  transition: background 0.2s
+  &:hover, &.selected
+    background: $gray-dark !important
+    color: $white

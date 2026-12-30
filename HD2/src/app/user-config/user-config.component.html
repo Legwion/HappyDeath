@@ -1,0 +1,39 @@
+<div class="user-config-panel">
+    <h1>Configuración de usuario</h1>
+    <div class="user-info-section">
+        <h2>Información de usuario</h2>
+        <div *ngIf="user">
+            <div class="user-info-row"><strong>Email:</strong> {{ userInfo.email }}</div>
+            <div class="user-info-row"><strong>UID:</strong> {{ userInfo.uid }}</div>
+        </div>
+    </div>
+    <div class="user-actions-section">
+        <h2>Acciones</h2>
+        <button class="user-action-btn" disabled>Cambiar contraseña</button>
+        <button class="user-action-btn" disabled>Cambiar email</button>
+    </div>
+    <div class="cards-section">
+        <h2>Tarjetas guardadas</h2>
+        <div *ngIf="cards.length === 0" class="no-cards">No hay tarjetas guardadas.</div>
+        <ul class="cards-list">
+            <li *ngFor="let card of cards; let i = index" class="card-label">
+                <span>{{ getCardLabel(card) }}</span>
+                <button (click)="editCard(i)" class="card-edit-btn">Editar</button>
+                <button (click)="deleteCard(i)" class="card-delete-btn">Eliminar</button>
+            </li>
+        </ul>
+        <button class="add-card-btn" (click)="openAddCard()">Añadir tarjeta</button>
+        <form *ngIf="showAddCard" (ngSubmit)="saveCard()" class="card-form">
+            <input type="text" placeholder="Nombre en la tarjeta" [(ngModel)]="cardForm.name" name="name" required />
+            <input type="text" placeholder="Número de tarjeta" [(ngModel)]="cardForm.number" name="number" required maxlength="19" />
+            <input type="text" placeholder="MM/AA" [(ngModel)]="cardForm.expiry" name="expiry" required maxlength="5" />
+            <div class="card-form-actions">
+                <button type="submit" class="save-card-btn">Guardar</button>
+                <button type="button" (click)="cancelCardForm()" class="cancel-card-btn">Cancelar</button>
+            </div>
+        </form>
+    </div>
+    <div class="logout-section">
+        <button class="logout-btn" (click)="logout()">Cerrar sesión</button>
+    </div>
+</div>

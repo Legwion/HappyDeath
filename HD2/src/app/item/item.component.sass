@@ -1,0 +1,405 @@
+.product-page
+  min-height: 100vh
+  background-image: url('../../assets/texture6.jpg')
+  background-size: cover
+  background-position: center
+  background-repeat: no-repeat
+  position: relative
+  padding: 20px
+  padding-top: 80px
+
+  &:before
+    content: ''
+    position: fixed
+    top: 0
+    left: 0
+    width: 100vw
+    height: 100vh
+    background: rgba(0,0,0,0.6)
+    z-index: 1
+    pointer-events: none
+    backdrop-filter: blur(30px)
+    -webkit-backdrop-filter: blur(30px)
+
+.loading-container, .error-container
+  position: relative
+  z-index: 10
+  display: flex
+  flex-direction: column
+  align-items: center
+  justify-content: center
+  min-height: 60vh
+  color: #fff
+  text-align: center
+
+  h2
+    font-size: 2rem
+    font-weight: 800
+    margin-bottom: 1rem
+    text-transform: uppercase
+    letter-spacing: 1px
+
+  p
+    font-size: 1.1rem
+    margin-bottom: 2rem
+    color: #ccc
+
+.loading-spinner
+  width: 50px
+  height: 50px
+  border: 3px solid rgba(255,255,255,0.3)
+  border-top: 3px solid #fff
+  border-radius: 0
+  animation: spin 1s linear infinite
+  margin-bottom: 1rem
+
+@keyframes spin
+  0%
+    transform: rotate(0deg)
+  100%
+    transform: rotate(360deg)
+
+.product-container
+  position: relative
+  z-index: 10
+  max-width: 1400px
+  margin: 0 auto
+
+.back-btn
+  background: rgba(0, 0, 0, 0.8)
+  color: #fff
+  border: 2px solid #bdbdbd
+  padding: 12px 24px
+  font-size: 1rem
+  font-weight: 600
+  text-transform: uppercase
+  letter-spacing: 0.5px
+  cursor: pointer
+  transition: all 0.3s ease
+  margin-bottom: 2rem
+
+  &:hover
+    background: rgba(0, 0, 0, 0.95)
+    border-color: #d4449d
+    color: #d4449d
+
+.back-btn.floating
+  position: absolute
+  top: 18px
+  left: 18px
+  z-index: 10
+  background: rgba(0,0,0,0.7)
+  border-radius: 0
+  padding: 10px 20px
+  font-size: 1rem
+  font-weight: 700
+  color: #fff
+  border: 2px solid #bdbdbd
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18)
+  transition: all 0.2s
+  text-transform: uppercase
+  letter-spacing: 0.5px
+  cursor: pointer
+  &:hover
+    background: rgba(0,0,0,0.95)
+    border-color: #d4449d
+    color: #d4449d
+
+.product-content
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 4rem
+  align-items: stretch
+
+  @media (max-width: 768px)
+    grid-template-columns: 1fr
+    gap: 2rem
+
+.product-image-section
+  position: sticky
+  top: 2rem
+  height: 100%
+
+.image-container
+  position: relative
+  background: #181818
+  border-radius: 0
+  overflow: hidden
+  box-shadow: 0 8px 32px rgba(0,0,0,0.3)
+  height: 100%
+  display: flex
+  align-items: center
+  justify-content: center
+
+.product-image
+  width: 100%
+  height: 100%
+  object-fit: cover
+  display: block
+
+.photo-thumbs
+  display: flex
+  flex-wrap: wrap
+  gap: 8px
+  margin-top: 8px
+  button
+    width: 72px
+    height: 72px
+    padding: 0
+    border: 2px solid #444
+    background: #181818
+    cursor: pointer
+    &.selected
+      border-color: #fff
+    &:focus-visible
+      outline: 2px solid #d4449d
+      outline-offset: 2px
+  img
+    display: block
+    width: 100%
+    height: 100%
+    object-fit: cover
+
+.sold-out-overlay
+  position: absolute
+  top: 0
+  left: 0
+  right: 0
+  bottom: 0
+  background: rgba(0,0,0,0.7)
+  display: flex
+  align-items: center
+  justify-content: center
+
+.sold-out-text
+  background: #ff0000
+  color: #fff
+  padding: 12px 24px
+  font-size: 1.2rem
+  font-weight: 800
+  text-transform: uppercase
+  letter-spacing: 2px
+
+.unique-badge
+  position: absolute
+  top: 16px
+  right: 16px
+  background: #d4449d
+  color: #fff
+  padding: 8px 16px
+  font-size: 0.9rem
+  font-weight: 700
+  text-transform: uppercase
+  letter-spacing: 1px
+  border-radius: 0
+
+.product-info-section
+  color: #fff
+  padding: 2rem
+  background: rgba(0, 0, 0, 0.8)
+  border-radius: 0
+  border: 1px solid #333
+
+.product-header
+  margin-bottom: 2rem
+  padding-bottom: 1.5rem
+  border-bottom: 1px solid #333
+
+.product-title
+  font-size: 2.5em
+  letter-spacing: 1.05em
+  font-weight: 800
+  text-transform: uppercase
+  letter-spacing: 1px
+  margin: 0 0 1rem 0
+  color: #fff
+
+.product-price
+  font-size: 2rem
+  font-weight: 700
+  color: #d4449d
+  margin: 0
+
+.collection-info
+  margin-bottom: 1.5rem
+  padding: 1rem
+  background: rgba(255,255,255,0.05)
+  border-radius: 0
+
+  .collection-label
+    font-weight: 600
+    color: #ccc
+    margin-right: 0.5rem
+
+  .collection-name
+    font-weight: 700
+    color: #fff
+    text-transform: uppercase
+    letter-spacing: 0.5px
+
+.product-description
+  margin-bottom: 2rem
+
+  h3
+    font-size: 1.3rem
+    font-weight: 700
+    margin-bottom: 1rem
+    text-transform: uppercase
+    letter-spacing: 0.5px
+
+  p
+    font-size: 1rem
+    line-height: 1.6
+    color: #ccc
+    margin: 0
+
+.option-group
+  margin-bottom: 1.5rem
+
+.option-label
+  display: block
+  font-size: 1.1rem
+  font-weight: 600
+  margin-bottom: 0.8rem
+  text-transform: uppercase
+  letter-spacing: 0.5px
+
+.color-options, .size-options
+  display: flex
+  gap: 0.8rem
+  flex-wrap: wrap
+
+.color-option, .size-option
+  background: rgba(255,255,255,0.1)
+  border: 2px solid #333
+  color: #fff
+  padding: 12px 20px
+  font-size: 0.9rem
+  font-weight: 600
+  cursor: pointer
+  transition: all 0.3s ease
+  text-transform: uppercase
+  letter-spacing: 0.5px
+
+  &:hover
+    background: rgba(255,255,255,0.2)
+    border-color: #d4449d
+
+  &.selected
+    background: #d4449d
+    border-color: #d4449d
+    color: #fff
+
+.size-option[disabled]
+  cursor: not-allowed
+  background: repeating-linear-gradient(135deg, #444 0 8px, #666 8px 16px)
+  color: #bbb
+  border-color: #444
+  box-shadow: none
+  opacity: 1
+  position: relative
+  &:hover, &:focus
+    background: repeating-linear-gradient(135deg, #444 0 8px, #666 8px 16px)
+    color: #bbb
+    border-color: #444
+    box-shadow: none
+
+.quantity-selector
+  display: flex
+  align-items: center
+  gap: 1rem
+  background: rgba(255,255,255,0.05)
+  padding: 1rem
+  border-radius: 0
+  width: fit-content
+
+.quantity-btn
+  background: rgba(255,255,255,0.1)
+  border: 2px solid #333
+  color: #fff
+  width: 40px
+  height: 40px
+  font-size: 1.2rem
+  font-weight: 700
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover
+    background: rgba(255,255,255,0.2)
+    border-color: #d4449d
+
+.quantity-display
+  font-size: 1.2rem
+  font-weight: 700
+  color: #fff
+  min-width: 40px
+  text-align: center
+
+.action-section
+  margin: 2rem 0
+
+.add-to-cart-btn
+  width: 100%
+  background: #d4449d
+  color: #fff
+  border: none
+  padding: 18px 32px
+  font-size: 1.2rem
+  font-weight: 800
+  text-transform: uppercase
+  letter-spacing: 1px
+  cursor: pointer
+  transition: all 0.3s ease
+  border-radius: 0
+
+  &:hover:not(:disabled)
+    background: #b83a7f
+    transform: translateY(-2px)
+    box-shadow: 0 8px 24px rgba(212, 68, 157, 0.3)
+
+  &:disabled
+    background: #666
+    cursor: not-allowed
+    transform: none
+    box-shadow: none
+
+  &.sold-out
+    background: #666
+    cursor: not-allowed
+
+.product-details
+  margin-top: 2rem
+  padding-top: 2rem
+  border-top: 1px solid #333
+
+.detail-item
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 0.8rem 0
+  border-bottom: 1px solid rgba(255,255,255,0.1)
+
+  &:last-child
+    border-bottom: none
+
+.detail-label
+  font-weight: 600
+  color: #ccc
+  text-transform: uppercase
+  letter-spacing: 0.5px
+  font-size: 0.9rem
+
+.detail-value
+  font-weight: 700
+  color: #fff
+  text-transform: uppercase
+  letter-spacing: 0.5px
+
+  &.unique-text
+    color: #d4449d
+
+  &.in-stock
+    color: #4caf50
+
+  &.out-of-stock
+    color: #f44336

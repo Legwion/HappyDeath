@@ -1,0 +1,89 @@
+<div class="cart-page">
+    <div class="cart-container">
+        <button (click)="continueShopping()" class="back-btn">← Continue Shopping</button>
+
+        <div class="cart-content">
+            <div class="cart-header">
+                <h1>Shopping Cart</h1>
+                <div class="cart-summary">
+                    <span>{{ getTotalItems() }} items</span>
+                    <button *ngIf="cartItems.length > 0" (click)="clearCart()" class="clear-btn">Clear Cart</button>
+                </div>
+            </div>
+
+            <div *ngIf="cartItems.length === 0" class="empty-cart">
+                <div class="empty-cart-icon">
+                    <svg width="64" height="64" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="9" cy="21" r="1"/>
+            <circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+                </div>
+                <h2>Your cart is empty</h2>
+                <p>Looks like you haven't added any items to your cart yet.</p>
+                <button (click)="continueShopping()" class="shop-btn">Start Shopping</button>
+            </div>
+
+            <div *ngIf="cartItems.length > 0" class="cart-items">
+                <div *ngFor="let item of cartItems" class="cart-item" [class.unavailable]="item.unavailable">
+                    <div class="item-image">
+                        <img [src]="item.imgLink" [alt]="item.title">
+                    </div>
+
+                    <div class="item-details">
+                        <h3>{{ item.title }}</h3>
+                        <div class="item-options" *ngIf="item.selectedSize || item.selectedColor">
+                            <span *ngIf="item.selectedSize" class="option">Size: {{ item.selectedSize }}</span>
+                            <span *ngIf="item.selectedColor" class="option">Color: {{ item.selectedColor }}</span>
+                        </div>
+                        <div class="item-price">${{ item.price }}</div>
+                        <div *ngIf="item.unavailable" class="unavailable-warning">
+                            Este producto ya no está disponible y debe ser eliminado del carrito.
+                        </div>
+                    </div>
+
+                    <div class="item-quantity">
+                        <button (click)="updateQuantity(item.id, item.quantity - 1)" class="qty-btn">-</button>
+                        <span class="qty-display">{{ item.quantity }}</span>
+                        <button (click)="updateQuantity(item.id, item.quantity + 1)" class="qty-btn">+</button>
+                    </div>
+
+                    <div class="item-total">
+                        ${{ (item.price * item.quantity).toFixed(2) }}
+                    </div>
+
+                    <button (click)="removeItem(item.id)" class="remove-btn" aria-label="Remove item">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+                </div>
+            </div>
+
+            <div *ngIf="cartItems.length > 0" class="cart-footer">
+                <div class="cart-total">
+                    <div class="total-row">
+                        <span>Subtotal:</span>
+                        <span>${{ getTotalPrice().toFixed(2) }}</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Shipping:</span>
+                        <span>Calculated in checkout</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Total:</span>
+                        <span>${{ getTotalPrice().toFixed(2) }}</span>
+                    </div>
+                </div>
+
+                <div class="cart-actions">
+                    <button (click)="continueShopping()" class="secondary-btn">Continue Shopping</button>
+                    <button (click)="checkout()" class="checkout-btn">
+            {{ isLoggedIn ? 'Proceed to Checkout' : 'Login to Checkout' }}
+          </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,126 @@
+.success-page
+  min-height: 100vh
+  background-image: url('../../assets/texture6.jpg')
+  background-size: cover
+  background-position: center
+  background-repeat: no-repeat
+  position: relative
+  padding: 20px
+  padding-top: 80px
+  display: flex
+  align-items: center
+  justify-content: center
+
+  &:before
+    content: ''
+    position: fixed
+    top: 0
+    left: 0
+    width: 100vw
+    height: 100vh
+    background: rgba(0,0,0,0.6)
+    z-index: 1
+    pointer-events: none
+    backdrop-filter: blur(30px)
+    -webkit-backdrop-filter: blur(30px)
+
+.success-container
+  position: relative
+  z-index: 10
+  width: 100%
+  max-width: 600px
+
+.success-content
+  background: #222
+  border: 1px solid #333
+  border-radius: 0
+  padding: 3rem 2rem
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.18)
+  text-align: center
+
+.success-icon
+  margin-bottom: 2rem
+
+  svg
+    filter: drop-shadow(0 0 20px rgba(212, 68, 157, 0.5))
+
+.success-content
+  h1
+    color: #fff
+    font-size: 2.5rem
+    font-weight: 800
+    text-transform: uppercase
+    letter-spacing: 1px
+    margin: 0 0 1rem 0
+
+  p
+    color: #ccc
+    font-size: 1.1rem
+    line-height: 1.6
+    margin-bottom: 2rem
+
+.order-details
+  background: #111
+  border: 1px solid #333
+  border-radius: 0
+  padding: 1.5rem
+  margin-bottom: 2rem
+
+.detail-item
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 0.5rem 0
+  border-bottom: 1px solid #333
+
+  &:last-child
+    border-bottom: none
+
+  .label
+    color: #ccc
+    font-weight: 600
+    text-transform: uppercase
+    letter-spacing: 0.5px
+
+  .value
+    color: #fff
+    font-weight: 700
+
+.success-actions
+  display: flex
+  gap: 1rem
+  justify-content: center
+
+  @media (max-width: 480px)
+    flex-direction: column
+
+.shop-btn, .home-btn
+  padding: 1rem 2rem
+  font-size: 1rem
+  font-weight: 700
+  text-transform: uppercase
+  letter-spacing: 0.5px
+  border: none
+  border-radius: 0
+  cursor: pointer
+  transition: all 0.3s ease
+  min-width: 180px
+
+.shop-btn
+  background: #d4449d
+  color: #fff
+
+  &:hover
+    background: #b83a7f
+    transform: translateY(-2px)
+    box-shadow: 0 8px 24px rgba(212, 68, 157, 0.3)
+
+.home-btn
+  background: transparent
+  color: #fff
+  border: 2px solid #333
+
+  &:hover
+    border-color: #d4449d
+    color: #d4449d
+    transform: translateY(-2px)

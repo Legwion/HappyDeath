@@ -1,0 +1,319 @@
+.checkout-page
+  min-height: 100vh
+  background-image: url('../../assets/texture6.jpg')
+  background-size: cover
+  background-position: center
+  background-repeat: no-repeat
+  position: relative
+  padding: 20px
+  padding-top: 80px
+
+  &:before
+    content: ''
+    position: fixed
+    top: 0
+    left: 0
+    width: 100vw
+    height: 100vh
+    background: rgba(0,0,0,0.6)
+    z-index: 1
+    pointer-events: none
+    backdrop-filter: blur(30px)
+    -webkit-backdrop-filter: blur(30px)
+
+.checkout-container
+  position: relative
+  z-index: 10
+  max-width: 1400px
+  margin: 0 auto
+
+.back-btn
+  background: rgba(0, 0, 0, 0.8)
+  color: #fff
+  border: 2px solid #bdbdbd
+  padding: 12px 24px
+  font-size: 1rem
+  font-weight: 600
+  text-transform: uppercase
+  letter-spacing: 0.5px
+  cursor: pointer
+  transition: all 0.3s ease
+  margin-bottom: 2rem
+
+  &:hover
+    background: rgba(0, 0, 0, 0.95)
+    border-color: #d4449d
+    color: #d4449d
+
+.checkout-content
+  background: #222
+  border: 1px solid #333
+  border-radius: 0
+  padding: 2rem
+  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.18)
+
+.checkout-header
+  display: flex
+  justify-content: space-between
+  align-items: center
+  margin-bottom: 2rem
+  padding-bottom: 1rem
+  border-bottom: 1px solid #333
+
+  h1
+    color: #fff
+    font-size: 2.2rem
+    font-weight: 800
+    text-transform: uppercase
+    letter-spacing: 1px
+    margin: 0
+
+.checkout-summary
+  span
+    color: #ccc
+    font-size: 1rem
+
+.error-message
+  background: rgba(244, 67, 54, 0.1)
+  border: 1px solid #f44336
+  color: #f44336
+  padding: 1rem
+  border-radius: 0
+  margin-bottom: 1.5rem
+  text-align: center
+  font-weight: 600
+
+.checkout-sections
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 3rem
+
+  @media (max-width: 1024px)
+    grid-template-columns: 1fr
+    gap: 2rem
+
+.order-summary
+  h2
+    color: #fff
+    font-size: 1.5rem
+    font-weight: 700
+    text-transform: uppercase
+    letter-spacing: 0.5px
+    margin-bottom: 1.5rem
+
+.cart-items
+  margin-bottom: 2rem
+
+.cart-item
+  display: flex
+  align-items: center
+  gap: 1rem
+  padding: 1rem
+  border-bottom: 1px solid #333
+  color: #fff
+
+  &:last-child
+    border-bottom: none
+
+.item-image
+  img
+    width: 60px
+    height: 60px
+    object-fit: cover
+    border-radius: 0
+    background: #111
+
+.item-details
+  flex: 1
+
+  h3
+    font-size: 1rem
+    font-weight: 700
+    margin: 0 0 0.5rem 0
+    text-transform: uppercase
+    letter-spacing: 0.5px
+
+.item-options
+  display: flex
+  gap: 0.5rem
+  margin-bottom: 0.5rem
+
+  .option
+    color: #ccc
+    font-size: 0.8rem
+    background: #111
+    padding: 2px 6px
+    border-radius: 0
+
+.item-price
+  font-size: 0.9rem
+  color: #ccc
+
+.item-total
+  font-size: 1rem
+  font-weight: 700
+  color: #fff
+  min-width: 60px
+  text-align: right
+
+.order-total
+  border-top: 1px solid #333
+  padding-top: 1rem
+
+.total-row
+  display: flex
+  justify-content: space-between
+  align-items: center
+  padding: 0.5rem 0
+  color: #ccc
+
+  &.final
+    color: #fff
+    font-size: 1.2rem
+    font-weight: 700
+    border-top: 1px solid #333
+    padding-top: 1rem
+    margin-top: 0.5rem
+
+.checkout-forms
+  .form-section
+    margin-bottom: 2rem
+
+    h2
+      color: #fff
+      font-size: 1.5rem
+      font-weight: 700
+      text-transform: uppercase
+      letter-spacing: 0.5px
+      margin-bottom: 1.5rem
+
+.test-card-section
+  margin-bottom: 1.5rem
+  padding: 1rem
+  background: rgba(212, 68, 157, 0.1)
+  border: 1px solid #d4449d
+  border-radius: 0
+
+.test-card-btn
+  background: #d4449d
+  color: #fff
+  border: none
+  padding: 0.75rem 1.5rem
+  border-radius: 0
+  font-size: 0.9rem
+  font-weight: 700
+  text-transform: uppercase
+  letter-spacing: 0.5px
+  cursor: pointer
+  transition: all 0.3s ease
+  margin-bottom: 0.5rem
+
+  &:hover
+    background: #b83a7f
+    transform: translateY(-1px)
+    box-shadow: 0 4px 12px rgba(212, 68, 157, 0.3)
+
+.test-card-note
+  color: #ccc
+  font-size: 0.8rem
+  margin: 0
+  font-style: italic
+
+.form-grid
+  display: grid
+  grid-template-columns: 1fr 1fr
+  gap: 1rem
+
+  .form-group.full-width
+    grid-column: 1 / -1
+
+  @media (max-width: 768px)
+    grid-template-columns: 1fr
+
+.form-group
+  label
+    display: block
+    color: #fff
+    font-weight: 600
+    margin-bottom: 0.5rem
+    text-transform: uppercase
+    letter-spacing: 0.5px
+    font-size: 0.9rem
+
+  input
+    width: 100%
+    padding: 1rem
+    background: #111
+    border: 2px solid #333
+    border-radius: 0
+    color: #fff
+    font-size: 1rem
+    transition: all 0.3s ease
+    box-sizing: border-box
+
+    &:focus
+      outline: none
+      border-color: #d4449d
+      background: #000
+
+    &::placeholder
+      color: rgba(255,255,255,0.5)
+
+.checkout-actions
+  margin-top: 2rem
+
+.place-order-btn
+  width: 100%
+  background: #d4449d
+  color: #fff
+  border: none
+  padding: 1.5rem
+  border-radius: 0
+  font-size: 1.2rem
+  font-weight: 800
+  text-transform: uppercase
+  letter-spacing: 1px
+  cursor: pointer
+  transition: all 0.3s ease
+
+  &:hover:not(:disabled)
+    background: #b83a7f
+    transform: translateY(-2px)
+    box-shadow: 0 8px 24px rgba(212, 68, 157, 0.3)
+
+  &:disabled
+    background: #666
+    cursor: not-allowed
+    transform: none
+    box-shadow: none
+
+.success-popup-overlay
+  position: fixed
+  top: 0
+  left: 0
+  width: 100vw
+  height: 100vh
+  background: rgba(0,0,0,0.5)
+  display: flex
+  align-items: center
+  justify-content: center
+  z-index: 1000
+
+.success-popup
+  background: #222
+  border: 2px solid #4caf50
+  padding: 2rem 3rem
+  display: flex
+  flex-direction: column
+  align-items: center
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4)
+
+.success-message
+  color: #fff
+  font-size: 1.3rem
+  font-weight: 600
+  text-align: center
+
+.remove-item-btn
+  border: none !important
+  box-shadow: none
