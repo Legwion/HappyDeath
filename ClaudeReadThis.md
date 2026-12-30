@@ -193,6 +193,21 @@ El panel no avisa cuando algo sale bien. Solo muestra errores y pide confirmaci�
 
 - Preparar los textos y las fotos de fondo, y pensar dónde va cada cosa.
 
+**Dominio**
+
+- Elegir el nombre. Aún no está decidido; la idea actual es `happydeath.cat`. Un dominio .cat pide que la web tenga contenido en catalán.
+- Comprarlo a su nombre, con sus datos y su correo.
+- Apuntarlo a la cuenta de Cloudflare del desarrollador: en la web donde lo compre, cambiar los servidores de nombres (nameservers) por los dos que le dará el desarrollador.
+- Pagar la renovación cada año. Si caduca, la web deja de funcionar en esa dirección y otra persona podría comprarla.
+
+**Protección de datos (RGPD)**
+
+- Firmar con el desarrollador un contrato de encargado del tratamiento, porque el desarrollador puede ver datos de los clientes al mantener la web. El desarrollador preparará el borrador más adelante.
+- Publicar una política de privacidad en la tienda antes de abrirla. Tiene que decir, como mínimo:
+  - qué datos se guardan y para qué;
+  - que se miden las visitas, si se añade una herramienta de analítica;
+  - que el desarrollador tiene acceso como encargado de mantener la web.
+
 **Cripto, cuando esté disponible**
 
 - Usar una cartera solo para la tienda.
