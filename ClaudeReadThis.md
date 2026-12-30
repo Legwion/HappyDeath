@@ -137,7 +137,7 @@ Los textos de la portada y de "Mi mundo" son de relleno ("Lorem ipsum"). Ahí va
 
 - Portada: cada sección tiene su `background-image` en `app/home/home.component.sass`.
 - "Mi mundo": la cabecera y las fotos están en `about-me.component.html`.
-- Tienda, producto, carrito, pago, acceso y registro: `texture6.jpg`, en el `.sass` de cada página.
+- Tienda, producto, carrito, pago, acceso y registro: la foto `texture6` de `assets/`, en el `.sass` de cada página.
 - Los productos sin foto muestran una imagen al azar de una lista que está en `shop.component.ts`, `item.component.ts` y `collection.component.ts`. Si borras una foto de `assets/`, quítala también de esas listas.
 
 **Fotos nuevas:** conviértelas a WebP, de unos 1920 px de ancho y, si puede ser, menos de 400 KB. Varias de las actuales pesan entre 3 y 4 MB y hacen lenta la web. Comprueba que el texto se lee bien encima.
@@ -152,7 +152,7 @@ El panel lo mantiene el desarrollador. Esto es para que ayudes al dueño a usarl
 
 **Productos**
 
-- **Fotos:** se pueden elegir varias a la vez o arrastrarlas, y añadir más después. La primera es la principal, y se puede cambiar. Acepta JPG, PNG y WebP. No acepta vídeo, y las fotos HEIC de iPhone no funcionan en Windows: hay que pasarlas antes a JPG. El panel las reduce solo antes de subirlas.
+- **Fotos:** se pueden elegir varias a la vez o arrastrarlas, y añadir más después. Se arrastran para cambiar el orden. La primera es la principal, y la tienda las muestra en ese orden. Acepta JPG, PNG y WebP. No acepta vídeo, y las fotos HEIC de iPhone no funcionan en Windows: hay que pasarlas antes a JPG. El panel las reduce solo antes de subirlas.
 - **Categoría:** obligatoria. La subcategoría y la colección son opcionales.
 - **Única:** es solo una etiqueta. El producto tiene tallas, colores y stock como cualquier otro, pero sale primero en la tienda, en "Piezas únicas". Ese apartado solo aparece si la categoría que se está viendo tiene alguna.
 - **Stock:** cuatro formas de contarlo:
