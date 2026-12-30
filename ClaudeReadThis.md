@@ -33,8 +33,8 @@ No inventes textos sobre él ni sobre su trabajo. Enséñale cada cambio en su o
 
 ## Qué hay en el proyecto
 
-- `HD2/`: la tienda. Angular 19 y Firebase. También contiene `firestore.rules`, las reglas de seguridad de la base de datos para las dos aplicaciones.
-- `hd-admin-panel/`: el panel de administración, donde se crean productos y se ven pedidos. Si no está en el repositorio, pídeselo al desarrollador.
+- `HD2/`: la tienda. Angular 19 y Firebase. También contiene `firestore.rules`, las reglas de seguridad de la base de datos.
+- El panel de administración, donde se crean productos y se ven pedidos, no está en este repositorio. Lo mantiene y lo publica el desarrollador. Tú trabajas solo en la tienda.
 
 ## Antes de nada: conectar con el Firebase del dueño
 
@@ -42,22 +42,17 @@ No inventes textos sobre él ni sobre su trabajo. Enséñale cada cambio en su o
 
 ### 1. Datos de conexión
 
-En la [consola de Firebase](https://console.firebase.google.com), con la cuenta del dueño y dentro de su proyecto: Configuración del proyecto > General > Tus apps. Si todavía no aparece ninguna app web, añádela con el icono `</>`. Copia su `firebaseConfig` y ponlo en:
-
-- `HD2/src/app/environment.ts`
-- `hd-admin-panel/src/app/environment.ts`
+En la [consola de Firebase](https://console.firebase.google.com), con la cuenta del dueño y dentro de su proyecto: Configuración del proyecto > General > Tus apps. Si todavía no aparece ninguna app web, añádela con el icono `</>`. Copia su `firebaseConfig` y ponlo en `HD2/src/app/environment.ts`.
 
 Estos datos de conexión web no son secretos. Las claves de cuenta de servicio sí: no las descargues ni las guardes en el proyecto.
 
-### 2. Proyecto y direcciones
+### 2. Proyecto
 
-- En `HD2/.firebaserc`, cambia `happydeathvik` por el ID del proyecto del dueño.
-- El panel va en su propia dirección. Mira en la consola, en Hosting, si ya hay un segundo sitio para él. Si no, añádelo (por ejemplo, `ID-DEL-PROYECTO-admin`).
-- En `hd-admin-panel/.firebaserc`, cambia las dos apariciones de `happydeathvik` por el ID del proyecto, y `happydeathvik-admin` por el nombre del sitio nuevo.
+En `HD2/.firebaserc`, cambia `happydeathvik` por el ID del proyecto del dueño.
 
-`HappyDeathVik` en los archivos `styles.sass` es el nombre de la fuente. No lo cambies.
+`HappyDeathVik` en `styles.sass` es el nombre de la fuente. No lo cambies.
 
-Para comprobarlo, busca `happydeathvik` (en minúsculas) en las dos carpetas, sin contar `node_modules`. No debe quedar ninguno.
+Para comprobarlo, busca `happydeathvik` (en minúsculas) en `HD2/`, sin contar `node_modules`. No debe quedar ninguno.
 
 ### 3. Activar los servicios en la consola
 
@@ -83,11 +78,13 @@ Se abre una ventana y el dueño autoriza el acceso con su cuenta. No cambies las
 
 Esto solo se puede hacer desde la consola, por seguridad.
 
-### 6. Datos iniciales
+### 6. Panel y datos iniciales
 
-La base de datos nueva empieza vacía. Entra en el panel y:
+La base de datos nueva empieza vacía, y la tienda también saldrá vacía. El panel que ya está publicado trabaja con `happydeathvik`, no con el proyecto del dueño.
 
-1. En **Categorías**, pulsa "Cargar categorías iniciales" o crea las que quiera el dueño.
+Pide al desarrollador que conecte y publique un panel para el proyecto del dueño. Necesitará el ID del proyecto y su `firebaseConfig`. Cuando esté listo, el dueño entra en él y:
+
+1. En **Categorías**, pulsa "Cargar categorías iniciales" o crea las que quiera.
 2. En **Colores**, crea los colores de la ropa.
 3. En **Productos**, crea los productos.
 
@@ -100,13 +97,7 @@ Hace falta Node.js 22 o superior.
 ```bash
 cd HD2
 npm install
-npm start          # tienda: http://localhost:4200
-```
-
-```bash
-cd hd-admin-panel
-npm install
-npm start          # panel: http://localhost:4300
+npm start          # http://localhost:4200
 ```
 
 ## Guardar y publicar
@@ -119,12 +110,6 @@ Cuando el dueño dé el visto bueno, publica siempre indicando su proyecto:
 cd HD2
 npx ng build
 npx firebase deploy --only hosting --project ID-DEL-PROYECTO
-```
-
-```bash
-cd hd-admin-panel
-npx ng build
-npx firebase deploy --only hosting:admin --project ID-DEL-PROYECTO
 ```
 
 Después abre la web publicada y revisa que funciona, también en el móvil.
@@ -163,7 +148,7 @@ Los textos de la portada y de "Mi mundo" son de relleno ("Lorem ipsum"). Ahí va
 
 ## Cómo funciona el panel
 
-El panel está pensado para usarlo en un ordenador.
+El panel lo mantiene el desarrollador. Esto es para que ayudes al dueño a usarlo. Está pensado para un ordenador.
 
 **Productos**
 
